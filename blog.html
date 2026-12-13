@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#EFE3C9">
+  <meta name="theme-color" content="#17482C">
   <title>Blog | Leafora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --bg:#EFE3C9; --surface:#FAF5E8; --sage:#DCE7CE; --forest:#17482C; --ink:#173626; --muted:#46604F; --accent:#1F6B3E; --line:#D6C8A4; --gutter:clamp(16px,4vw,32px); --display:'Fraunces',Georgia,serif; --body:'Montserrat',system-ui,sans-serif; }
+    :root { color-scheme: light; --bg:#DCE7CE; --surface:#FAF5E8; --sage:#C5DFBE; --forest:#17482C; --on-forest:#F0E7D3; --ink:#173626; --muted:#46604F; --accent:#B3724A; --sun:#EBC25A; --line:#B5CBA8; --gutter:clamp(16px,4vw,32px); --display:'Fraunces',Georgia,serif; --body:'Montserrat',system-ui,sans-serif; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); }
     a { color:inherit; }
     .wrap { width:min(1120px,100%); margin:auto; padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)); }
-    .site { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); }
+    .site { position:sticky; top:0; z-index:2; background:var(--forest); border-bottom:1px solid var(--line); }
     .site .wrap { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .brand { color:var(--accent); text-decoration:none; font:700 1.5rem var(--display); }
+    .brand { color:var(--on-forest); text-decoration:none; font:700 1.5rem var(--display); }
     .links { display:flex; align-items:center; gap:clamp(12px,3vw,24px); }
-    .nav-link { color:var(--ink); text-decoration:none; font-size:.9rem; font-weight:500; }
-    .nav-link:hover,.nav-link[aria-current="page"] { color:var(--accent); }
+    .nav-link { color:var(--on-forest); text-decoration:none; font-size:.9rem; font-weight:500; }
+    .nav-link:hover,.nav-link[aria-current="page"] { color:var(--sun); }
     main { min-height:calc(100vh - 160px); padding-block:clamp(64px,12vw,136px); }
     .journal { max-width:740px; padding:clamp(28px,6vw,64px); background:var(--surface); border:1px solid var(--line); border-radius:24px; }
     .eyebrow { margin:0 0 12px; color:var(--muted); font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
@@ -69,4 +69,5 @@
   <script src="supabase-config.js"></script><script src="site-content.js"></script><script src="blog.js"></script>
 </body>
 </html>
+
 
