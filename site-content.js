@@ -49,7 +49,18 @@
       {id:'fertilizer',name:'Plant fertilizer',bn:'গাছের সার',kind:'fert',tags:['care'],rows:[['Pack','500 ml liquid'],['Use','Once every 2 weeks']],usefulness:'A liquid feed for routine plant care during active growth; follow the product label and avoid overfeeding.',price:220,imageUrl:''},
       {id:'can',name:'Watering can',bn:'ওয়াটারিং ক্যান',kind:'can',tags:['care'],rows:[['Size','1.5 litre'],['Spout','Long, narrow neck']],usefulness:'The narrow spout helps direct water into pots neatly, especially around crowded leaves and small containers.',price:380,imageUrl:''}
     ],
-    blog: { eyebrow:'The Leafora journal', title:'Growing, together.', intro:'Plant care notes, growing tips and stories from Leafora will live here.', emptyMessage:'Our first post is on its way. Check back soon.', posts:[] }
+    blog: {
+      eyebrow:'The Leafora journal', title:'Growing, together.',
+      intro:'Plant care notes, growing tips and stories from Leafora will live here.',
+      emptyMessage:'Our first post is on its way. Check back soon.',
+      posts:[{
+        slug:'everyday-usefulness-of-houseplants',
+        title:'The everyday usefulness of houseplants',
+        excerpt:'A houseplant will not replace fresh air or time outdoors, but a little greenery can bring beauty, a gentle care ritual and a closer connection to nature into everyday life.',
+        body:'A plant does not need to solve a big problem to earn its place at home. A leafy corner can soften a room, add color and make a desk or windowsill feel more personal. The pleasure is simple: living greenery changes as it grows, and gives your eyes something natural to rest on.\n\nPlants can also make caring for your space feel more hands-on. Checking the soil, turning a pot toward the light and noticing a new leaf are small routines that invite a pause in a busy day. Research on indoor greenery suggests it may support feelings of calm for some people, though the effect varies and a plant is no substitute for professional care when you need it.\n\nThere is a practical learning benefit, too. Looking after one easy plant helps you notice how light moves through your home, how quickly different pots dry and what your space can support. Those observations make it easier to choose the right plant next time and avoid buying one that needs conditions your room cannot provide.\n\nStart with the spot you have. Notice whether it gets direct sun, bright indirect light or stays fairly dim, then choose a plant suited to those conditions. Set a reminder to check the soil rather than watering on a rigid schedule, and use a pot with drainage so extra water can escape. A healthy plant is usually easier to enjoy than a fussy one.\n\nA note on air quality: ordinary potted plants are lovely companions, but a few houseplants should not be relied on to clean indoor air. Ventilation, reducing pollution sources and a suitable air filter are more dependable ways to improve air quality. Keep plants for the things they do beautifully: bring nature closer, invite curiosity and make a room feel more like yours.\n\nIf you have pets or young children, check whether a plant is safe for them before bringing it home. And if a plant struggles, that is useful information—not a reason to give up. Try a brighter or shadier spot, adjust watering, and choose your next plant with what you learned in mind.',
+        coverImage:'', publishedAt:'', published:true
+      }]
+    }
   };
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
@@ -95,3 +106,4 @@
     }
   };
 })();
+
