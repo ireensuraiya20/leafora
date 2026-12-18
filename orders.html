@@ -21,6 +21,17 @@
       <p class="status" id="login-status" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="panel" id="password-reset-panel" hidden>
+      <p class="eyebrow">Account recovery</p><h1>Set a new password</h1>
+      <p class="muted">Choose a new password for your Leafora admin account.</p>
+      <form id="password-reset-form" class="login-form">
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm new password<input name="confirm-password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button" type="submit">Save new password</button>
+      </form>
+      <p class="status" id="password-reset-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="editor" id="orders-panel" hidden>
         <div class="editor-heading">
         <div><p class="eyebrow">Customer orders</p><h1>Manage orders</h1><p class="muted">Only approved Leafora admins can view customer details. Keep this page open to receive new order alerts.</p></div>
