@@ -38,3 +38,12 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--accent); outli
 .add { justify-self:start; border:1px solid var(--accent); border-radius:999px; background:transparent; color:var(--accent); padding:8px 15px; font:600 .8rem var(--body); cursor:pointer; }
 .save-row { position:sticky; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0 0; background:var(--surface); }
 @media(max-width:620px) { .fields { grid-template-columns:1fr; } .editor-heading { flex-direction:column; } .topbar { align-items:flex-start; flex-direction:column; } }
+
+.password-recovery-trigger { margin-top:14px; padding:0; border:0; background:transparent; color:var(--accent); font:600 .85rem var(--body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.recovery-dialog { width:min(480px,calc(100% - 24px)); max-width:none; padding:0; border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:0 24px 80px rgb(20 40 25 / .28); }
+.recovery-dialog::backdrop { background:rgb(10 24 15 / .58); backdrop-filter:blur(3px); }
+.recovery-form { display:grid; gap:16px; padding:clamp(24px,5vw,36px); }
+.recovery-form h2 { margin:0; color:var(--accent); }
+.recovery-form p { color:var(--muted); }
+.recovery-form label { display:grid; gap:6px; font-size:.88rem; font-weight:600; }
+.recovery-actions { display:flex; flex-wrap:wrap; gap:10px; }
