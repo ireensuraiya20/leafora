@@ -281,6 +281,16 @@ h1 {
 /* Footer */
 .foot { background: var(--forest); color: var(--on-forest); padding-block: 32px 112px; font-size: 0.85rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.recovery-link { padding:0; border:0; background:none; color:var(--on-forest); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.recovery-dialog { width:min(480px,calc(100% - 24px)); max-width:none; padding:0; border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:0 24px 80px rgb(20 40 25 / .28); }
+.recovery-dialog::backdrop { background:rgb(10 24 15 / .58); backdrop-filter:blur(3px); }
+.recovery-form { display:grid; gap:16px; padding:clamp(24px,5vw,36px); }
+.recovery-form h2 { margin:0; color:var(--accent); }
+.recovery-form p { color:var(--muted); }
+.recovery-form label { display:grid; gap:6px; font-size:.88rem; font-weight:600; }
+.recovery-form input { min-height:46px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink); font:inherit; font-weight:400; }
+.recovery-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.recovery-status { min-height:1.5em; font-size:.88rem; }
 
 /* Order bar */
 .bar {
@@ -419,8 +429,23 @@ h1 {
   <div class="wrap">
     <span data-cms="footerTagline">Leafora | Plants, online &amp; physical store</span>
     <span id="year"></span>
+    <button type="button" class="recovery-link" id="open-password-recovery">Recover admin password</button>
   </div>
 </footer>
+
+<dialog class="recovery-dialog" id="recovery-dialog" aria-labelledby="recovery-title">
+  <form class="recovery-form" id="recovery-form">
+    <h2 id="recovery-title">Recover your admin password</h2>
+    <p>Enter the email for your Leafora admin account. We’ll send a secure link to choose a new password.</p>
+    <label for="recovery-email">Email address</label>
+    <input id="recovery-email" name="email" type="email" autocomplete="email" required>
+    <div class="recovery-actions">
+      <button class="btn" id="recovery-submit" type="submit">Send recovery link</button>
+      <button class="btn ghost" id="recovery-close" type="button">Cancel</button>
+    </div>
+    <p class="recovery-status" id="recovery-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 
 <div class="bar" id="bar" hidden>
   <div class="bar-inner">
@@ -973,6 +998,41 @@ h1 {
     qty[id] = action === 'remove' ? 0 : (action === 'dec' ? Math.max(0, quantity - 1) : Math.min(20, quantity + 1));
     renderGrid();
     updateBar();
+  });
+
+  $('#open-password-recovery').addEventListener('click', function () {
+    $('#recovery-status').textContent = '';
+    $('#recovery-email').value = '';
+    $('#recovery-dialog').showModal();
+    $('#recovery-email').focus();
+  });
+  $('#recovery-close').addEventListener('click', function () { $('#recovery-dialog').close(); });
+  $('#recovery-dialog').addEventListener('click', function (event) {
+    if (event.target === this) this.close();
+  });
+  $('#recovery-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var status = $('#recovery-status');
+    var submit = $('#recovery-submit');
+    status.textContent = '';
+    if (!window.LEAFORA.configured || !window.LEAFORA.client) {
+      status.textContent = 'Password recovery is temporarily unavailable. Please try again later.';
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = 'Sending recovery link…';
+    try {
+      var email = String(new FormData(this).get('email') || '').trim();
+      var redirectTo = new URL('orders.html', window.location.href).toString();
+      var result = await window.LEAFORA.client.auth.resetPasswordForEmail(email, { redirectTo:redirectTo });
+      if (result.error) throw result.error;
+      status.textContent = 'If there is a Leafora admin account for this email, a recovery link will arrive shortly.';
+    } catch (error) {
+      console.error('Leafora password recovery request failed.', error);
+      status.textContent = 'Could not send a recovery link right now. Please try again later.';
+    } finally {
+      submit.disabled = false;
+    }
   });
 
   window.LEAFORA.loadContent().then(function (content) {
