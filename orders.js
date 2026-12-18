@@ -4,6 +4,9 @@
   var loginPanel = document.getElementById('login-panel');
   var ordersPanel = document.getElementById('orders-panel');
   var loginForm = document.getElementById('login-form');
+  var resetPanel = document.getElementById('password-reset-panel');
+  var resetForm = document.getElementById('password-reset-form');
+  var resetStatus = document.getElementById('password-reset-status');
   var loginStatus = document.getElementById('login-status');
   var setupNote = document.getElementById('setup-note');
   var notice = document.getElementById('orders-notice');
@@ -33,6 +36,11 @@
       loginStatus.textContent = message;
       loginStatus.classList.toggle('error', !!isError);
     }
+  }
+  function showPasswordReset() {
+    loginPanel.hidden = true;
+    ordersPanel.hidden = true;
+    resetPanel.hidden = false;
   }
   async function openOrders() {
     loginStatus.textContent = 'Checking dashboard access…';
@@ -129,8 +137,43 @@
     setupNote.textContent = 'Supabase is not connected. Add the project key and run the updated schema SQL to enable ordering.';
     loginForm.querySelector('button').disabled = true;
   } else {
+    api.client.auth.onAuthStateChange(function (event, session) {
+      if (event === 'PASSWORD_RECOVERY') {
+        showPasswordReset();
+      } else if (session && event === 'SIGNED_IN' && !resetPanel.hidden) {
+        showPasswordReset();
+      }
+    });
     api.client.auth.getSession().then(function (result) {
-      if (result.data.session) openOrders();
+      if (window.location.hash.indexOf('type=recovery') !== -1 && result.data.session) {
+        showPasswordReset();
+      } else if (result.data.session) {
+        openOrders();
+      }
+    });
+    resetForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      resetStatus.classList.remove('error');
+      var values = new FormData(resetForm);
+      var password = values.get('password');
+      if (password !== values.get('confirm-password')) {
+        resetStatus.textContent = 'The passwords do not match. Please enter them again.';
+        resetStatus.classList.add('error');
+        return;
+      }
+      resetForm.querySelector('button').disabled = true;
+      resetStatus.textContent = 'Updating your password…';
+      var result = await api.client.auth.updateUser({password:password});
+      resetForm.querySelector('button').disabled = false;
+      if (result.error) {
+        resetStatus.textContent = result.error.message || 'Could not update the password. Request a fresh recovery email.';
+        resetStatus.classList.add('error');
+        return;
+      }
+      await api.client.auth.signOut();
+      resetPanel.hidden = true;
+      showLogin('Password updated. Sign in with your new password.');
+      loginForm.reset();
     });
   }
   loginForm.addEventListener('submit', async function (event) {
