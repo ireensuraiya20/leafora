@@ -18,8 +18,19 @@
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="button" type="submit">Sign in</button>
       </form>
+      <button class="password-recovery-trigger" id="forgot-password" type="button">Forgot password?</button>
       <p class="status" id="login-status" role="status" aria-live="polite"></p>
     </section>
+    <dialog class="recovery-dialog" id="recovery-dialog" aria-labelledby="recovery-title">
+      <form class="recovery-form" id="recovery-form">
+        <h2 id="recovery-title">Recover your admin password</h2>
+        <p>Enter the email for your Leafora admin account. We’ll send a secure link to choose a new password.</p>
+        <label for="recovery-email">Email address</label>
+        <input id="recovery-email" name="email" type="email" autocomplete="email" required>
+        <div class="recovery-actions"><button class="button" id="recovery-submit" type="submit">Send recovery link</button><button class="button secondary" id="recovery-close" type="button">Cancel</button></div>
+        <p class="status" id="recovery-status" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
     <section class="editor" id="editor-panel" hidden>
       <div class="editor-heading"><div><p class="eyebrow">Content management</p><h1>Edit your website</h1><p class="muted">Changes save to Supabase and appear on the public pages.</p></div><button class="button secondary" id="sign-out" type="button">Sign out</button></div>
       <div class="notice" id="connection-status" role="status"></div>
