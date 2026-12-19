@@ -554,7 +554,8 @@ h1 {
     }).join('');
     $('#order-steps').innerHTML = (data.order.steps || []).map(function (step) { return '<li><span>' + escapeHTML(step) + '</span></li>'; }).join('');
     var info = data.store.labels || {};
-    var facebook = String(SHOP.facebook || '');
+    var facebook = String(SHOP.facebook || '').trim();
+    if (/^facebook\.com\/(?:yourpage|your-page)\/?$/i.test(facebook)) facebook = '';
     var facebookHref = /^https?:\/\//i.test(facebook) ? facebook : (facebook ? 'https://' + facebook : '');
     var contactRows = [
       [info.address || 'Address', SHOP.address], [info.hours || 'Hours', SHOP.hours], [info.phone || 'Phone', SHOP.phone],
