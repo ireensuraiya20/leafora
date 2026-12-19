@@ -47,3 +47,11 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--accent); outli
 .recovery-form p { color:var(--muted); }
 .recovery-form label { display:grid; gap:6px; font-size:.88rem; font-weight:600; }
 .recovery-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
+.password-recovery-trigger { margin-top:14px; padding:0; border:0; background:transparent; color:var(--accent); font:600 .85rem var(--body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.recovery-dialog { width:min(480px,calc(100% - 24px)); max-width:none; padding:0; border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:0 24px 80px rgb(20 40 25 / .28); }
+.recovery-dialog::backdrop { background:rgb(10 24 15 / .58); backdrop-filter:blur(3px); }
+.recovery-form { display:grid; gap:16px; padding:clamp(24px,5vw,36px); }
+.recovery-form h2 { margin:0; color:var(--accent); }
+.recovery-form p { color:var(--muted); }
+.recovery-actions { display:flex; flex-wrap:wrap; gap:10px; }
