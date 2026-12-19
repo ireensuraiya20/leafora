@@ -107,6 +107,9 @@
         return;
       }
       draft = await api.loadContent();
+      if (/^facebook\.com\/(?:yourpage|your-page)\/?$/i.test(String(draft.store && draft.store.facebook || '').trim())) {
+        draft.store.facebook = '';
+      }
       renderEditor();
       loginPanel.hidden = true;
       editorPanel.hidden = false;
