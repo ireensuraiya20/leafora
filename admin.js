@@ -5,6 +5,9 @@
   var editorPanel = document.getElementById('editor-panel');
   var loginForm = document.getElementById('login-form');
   var loginStatus = document.getElementById('login-status');
+  var recoveryDialog = document.getElementById('recovery-dialog');
+  var recoveryForm = document.getElementById('recovery-form');
+  var recoveryStatus = document.getElementById('recovery-status');
   var contentForm = document.getElementById('content-form');
   var fields = document.getElementById('content-fields');
   var saveStatus = document.getElementById('save-status');
@@ -132,6 +135,36 @@
     var result = await api.client.auth.signInWithPassword({email:values.get('email'),password:values.get('password')});
     if (result.error) { showError(loginStatus,result.error.message); return; }
     await openEditor(result.data.user);
+  });
+
+  document.getElementById('forgot-password').addEventListener('click',function () {
+    recoveryStatus.textContent = '';
+    recoveryStatus.classList.remove('error');
+    document.getElementById('recovery-email').value = '';
+    recoveryDialog.showModal();
+    document.getElementById('recovery-email').focus();
+  });
+  document.getElementById('recovery-close').addEventListener('click',function () { recoveryDialog.close(); });
+  recoveryDialog.addEventListener('click',function (event) { if (event.target === recoveryDialog) recoveryDialog.close(); });
+  recoveryForm.addEventListener('submit',async function (event) {
+    event.preventDefault();
+    recoveryStatus.textContent = '';
+    recoveryStatus.classList.remove('error');
+    if (!api.configured || !api.client) { recoveryStatus.textContent = 'Password recovery is temporarily unavailable. Please try again later.'; return; }
+    var submit = document.getElementById('recovery-submit');
+    submit.disabled = true;
+    recoveryStatus.textContent = 'Sending recovery link…';
+    try {
+      var email = String(new FormData(recoveryForm).get('email') || '').trim();
+      var redirectTo = new URL('orders.html',window.location.href).toString();
+      var result = await api.client.auth.resetPasswordForEmail(email,{redirectTo:redirectTo});
+      if (result.error) throw result.error;
+      recoveryStatus.textContent = 'If there is a Leafora admin account for this email, a recovery link will arrive shortly.';
+    } catch (error) {
+      console.error('Leafora password recovery request failed.',error);
+      recoveryStatus.textContent = 'Could not send a recovery link right now. Please try again later.';
+      recoveryStatus.classList.add('error');
+    } finally { submit.disabled = false; }
   });
 
   fields.addEventListener('input',function (event) {
